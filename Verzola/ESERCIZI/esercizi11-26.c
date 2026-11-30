@@ -187,6 +187,7 @@ int main(int argc, char *argv[]){
 */
 
 //es 8 successioni maschio - femmina di Hofstadter
+/*
 int sequenza_M(int n);
 int sequenza_F(int n);
 int sequenza_M(int n){
@@ -217,7 +218,121 @@ int main(int argc, char *argv[]){
 	}
 	return 0;
 }
-
+*/
 //FINE PARTE 1 SU RICORSIONE
 
 //PARTE 2
+//ESERCIZI 9
+
+//struttura del nodo
+
+typedef struct nodo {
+	int valore;
+	struct nodo *next;
+	
+} Nodo;
+
+//variabile globale 
+Nodo *lista = NULL; //puntatore testa della lista
+
+//inserisce un nodo all'inizio
+int inserisciInTesta(int valore){
+	Nodo *nuovo;
+	nuovo = malloc(sizeof(Nodo));
+	if(nuovo == NULL){
+		return -1;	
+	}
+	nuovo->valore = valore;
+	nuovo->next = lista;
+	lista = nuovo;
+	return valore;
+
+}
+
+//inserisce un nodo alla fine
+int inserisciInCoda(int valore){
+	Nodo *nuovo;
+	nuovo = malloc(sizeof(Nodo));
+	if(nuovo == NULL){
+		return -1;	
+	}
+	nuovo->valore = valore;
+    nuovo->next = NULL;
+	if (lista == NULL){
+		lista = nuovo;
+		return valore;
+	}
+	
+	Nodo *temp = lista;
+
+	while (temp->next != NULL){
+		temp = temp->next;
+	}
+	temp->next = nuovo;
+	return valore;
+}
+//elimina il primo nodo della lista e libera la memoria che occupa
+int rimuoviInTesta(){
+	if (lista == NULL){
+		return -1;	
+	}
+	Nodo *temp = lista;
+	int valore = temp->valore;
+	lista = lista->next;
+	free(temp);
+	return valore;
+}
+
+//elimina l'ultimo nodo della lista e libera la memoria che occupa
+int rimuoviInCoda(){
+	if (lista == NULL){
+	return -1;	
+	}
+
+	if(lista->next == NULL){
+		int valore = lista->valore;
+    	free(lista);
+    	lista = NULL;
+    	return valore;
+	
+	}
+	
+	Nodo *temp = lista;
+	Nodo *prec = NULL;
+
+	while (temp->next != NULL){
+		prec = temp;
+		temp = temp->next;
+	}
+	int valore = temp->valore;
+	prec->next = NULL;
+	free(temp);
+	return valore;
+	
+}
+//cancella
+void cancella(){
+	Nodo *temp;
+	Nodo *succ;
+	while(lista != NULL){
+		succ = lista->next;
+		free(lista);
+		lista = succ;
+	}
+}
+
+void stampa(){
+	Nodo *temp = lista;
+		
+	while (temp != NULL){
+		printf("%d -> ", temp->valore);
+		temp = temp->next;	
+	
+	}
+	printf("NULL\n");
+}
+int main(int argc, char *argv[]){
+	return 0;	
+}
+	
+	
