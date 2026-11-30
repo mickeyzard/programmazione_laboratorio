@@ -312,7 +312,6 @@ int rimuoviInCoda(){
 }
 //cancella
 void cancella(){
-	Nodo *temp;
 	Nodo *succ;
 	while(lista != NULL){
 		succ = lista->next;
