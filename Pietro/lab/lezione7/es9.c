@@ -15,7 +15,7 @@ int main(){
         sum += matrix[i][i];
     }
 
-    printf("La somma degli elementi della diagonale principale è: %d\n", sum);
+    printf("La somma degli elementi della diagonale principale e': %d\n", sum);
 
     return 0;
 }
