@@ -17,4 +17,4 @@ int main(){
     py = ptemp;
 
     printf("\nstringa puntata da px: %s \nstringa puntanta da py: %s", px, py);
-}
+} 
