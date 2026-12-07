@@ -19,6 +19,7 @@ int main(){
     }
     int c;
     while((c = getchar()) != '\n' && c !=  EOF);
+    
 
     bubble(v, n);
     
